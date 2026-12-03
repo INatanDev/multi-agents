@@ -22,7 +22,7 @@ const graph = new StateGraph(State)
     .addEdge("comms_specialist", "supervisor")
     .compile();
 
-const result = await graph.invoke({ input: new HumanMessage("Oieeee") });
+const result = await graph.invoke({ messages: [new HumanMessage("Olá, quero ver minha conta de 300 reais.")] });
 
 console.log(result);
 
