@@ -12,15 +12,16 @@ const routingTool = {
 };
 
 const prompt = ChatPromptTemplate.fromMessages([
-    ["system", "Você é o supervisor de um consultório. Tome a melhor ação para atender a necessidade do cliente " +
-        "com base na conversa a seguir:"],
+    ["system", "Você é o supervisor de um consultório. Tome a melhor ação para atender a necessidade do cliente. " +
+        "Ao final de tudo, chame o especialista de comunicação para enviar um email para o cliente. Depois de enviar exatamente um email, termine. " +
+        "com base na conversa a seguir: "],
     new MessagesPlaceholder("messages"),
     ["human", "Escolha um desses próximos estados: financial_specialist, scheduling_specialist, comms_specialist, END (estado terminal se não tiver mais nada para fazer)."]
 ]);
 
 export const supervisor = async (state: typeof State.State) => {
     console.log("Supervisor escolhendo o próximo")
-    console.log(state.messages)
+    //console.log(state.messages)
 
     const aiWithTool = ai.bindTools([routingTool], {
         tool_choice: "routingTool"
